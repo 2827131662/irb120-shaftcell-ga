@@ -1,5 +1,7 @@
 # 基于遗传算法的 ABB IRB 120 工业机器人减速器轴系装配工作站路径规划与生产效能优化
 
+**在线仓库**：<https://github.com/2827131662/irb120-shaftcell-ga>（`main` 分支；GitHub Actions 单元测试与几何校核已通过）
+
 这是一个面向课程大作业的**可复现数字实验项目**：把管理效率指标、轴系装配工艺、ABB IRB 120 几何与关节约束、遗传算法（GA）和资源受限排程放在同一个模型里。项目不是 RobotStudio 工程的替代品，也不使用任何企业真实产量或成本数据。
 
 > **一句话结论（模型内）**：对 6 台同规格轴系模块，GA 将批次完工时间从 286.19 s 降到 263.88 s（−7.80%），理论批次产能从 75.47 台/h 提到 81.86 台/h（+8.46%），机器人利用率由 72.33% 提到 80.58%。代价是平均流程时间由 47.70 s 上升到 80.78 s，因此“效率优先”与“交期/在制品优先”需要分别权衡。
@@ -70,7 +72,7 @@ python tools/build_report.py --out docs/report.docx --toc-json docs/toc_pages.js
 python tools/build_slides.py
 ```
 
-`docs/toc_pages.json` 是最终 51 页版式对应的目录页码。若修改了报告内容或换用不同排版环境的字体，应先用 Word 或 LibreOffice 导出 PDF，再用 `python tools/report_toc.py docs/report.pdf --out docs/toc_pages.json` 重新提取页码，最后再生成一次 Word。本仓库已附带更新过目录的 `docs/report.docx` 与 `docs/report.pdf`，一般不必重跑这一流程。GitHub 发布步骤见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
+`docs/toc_pages.json` 是最终 51 页版式对应的目录页码。若修改了报告内容或换用不同排版环境的字体，应先用 Word 或 LibreOffice 导出 PDF，再用 `python tools/report_toc.py docs/report.pdf --out docs/toc_pages.json` 重新提取页码，最后再生成一次 Word。本仓库已附带更新过目录的 `docs/report.docx` 与 `docs/report.pdf`，一般不必重跑这一流程。在线仓库与后续更新说明见 [`docs/PUBLISHING.md`](docs/PUBLISHING.md)。
 
 也可以直接使用模块入口：
 
