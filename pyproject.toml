@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "irb120-shaftcell-ga"
+version = "1.0.0"
+description = "GA task routing and throughput simulation for an ABB IRB 120 reducer-shaft assembly cell"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "irb120-shaftcell-ga contributors"}]
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+figures = ["Pillow>=9"]
+docs = ["Pillow>=9", "python-docx>=1.0", "python-pptx>=1.0", "pypdf>=4"]
+
+[project.scripts]
+shaftcell = "shaftcell.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["shaftcell*"]

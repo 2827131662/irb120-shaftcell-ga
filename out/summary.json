@@ -1,0 +1,784 @@
+{
+  "model": {
+    "instrument": "ABB IRB 120-3/0.6, single robot, conceptual workstation",
+    "dh_rows": [
+      [
+        0.29,
+        0.0,
+        -1.5707963267948966,
+        0.0
+      ],
+      [
+        0.0,
+        0.27,
+        0.0,
+        -1.5707963267948966
+      ],
+      [
+        0.0,
+        0.07,
+        -1.5707963267948966,
+        0.0
+      ],
+      [
+        0.302,
+        0.0,
+        1.5707963267948966,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.5707963267948966,
+        0.0
+      ],
+      [
+        0.072,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "joint_limits_deg": [
+      [
+        -165.0,
+        165.0
+      ],
+      [
+        -110.0,
+        110.0
+      ],
+      [
+        -110.0,
+        70.0
+      ],
+      [
+        -160.0,
+        160.0
+      ],
+      [
+        -120.0,
+        120.0
+      ],
+      [
+        -400.0,
+        400.0
+      ]
+    ],
+    "joint_velocity_deg_s": [
+      250.0,
+      250.0,
+      250.0,
+      320.0,
+      320.0,
+      420.0
+    ],
+    "acceleration_ratio_1_per_s": 1.6,
+    "operations": [
+      {
+        "code": "S2P",
+        "name": "Raw shaft to press",
+        "source": "RAW",
+        "target": "PRESS",
+        "pick_dwell_s": 0.24,
+        "place_dwell_s": 0.34
+      },
+      {
+        "code": "A2P",
+        "name": "Bearing A to press",
+        "source": "BA",
+        "target": "PRESS",
+        "pick_dwell_s": 0.2,
+        "place_dwell_s": 0.34
+      },
+      {
+        "code": "P2F",
+        "name": "Pressed shaft to buffer",
+        "source": "PRESS",
+        "target": "FIXTURE",
+        "pick_dwell_s": 0.26,
+        "place_dwell_s": 0.34
+      },
+      {
+        "code": "G2F",
+        "name": "Gear to buffered shaft",
+        "source": "GEAR",
+        "target": "FIXTURE",
+        "pick_dwell_s": 0.22,
+        "place_dwell_s": 0.32
+      },
+      {
+        "code": "F2P",
+        "name": "Geared shaft to press",
+        "source": "FIXTURE",
+        "target": "PRESS",
+        "pick_dwell_s": 0.28,
+        "place_dwell_s": 0.34
+      },
+      {
+        "code": "B2P",
+        "name": "Bearing B to press",
+        "source": "BB",
+        "target": "PRESS",
+        "pick_dwell_s": 0.2,
+        "place_dwell_s": 0.34
+      },
+      {
+        "code": "P2O",
+        "name": "Finished shaft to output",
+        "source": "PRESS",
+        "target": "OUT",
+        "pick_dwell_s": 0.26,
+        "place_dwell_s": 0.36
+      }
+    ],
+    "stations": {
+      "HOME": {
+        "name": "HOME",
+        "label_cn": "原点",
+        "contact_deg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "approach_deg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tip_xyz_m": [
+          0.459,
+          0.0,
+          0.63
+        ],
+        "color": "#64748b"
+      },
+      "OUT": {
+        "name": "OUT",
+        "label_cn": "成品托盘",
+        "contact_deg": [
+          -92,
+          29,
+          42,
+          53,
+          8,
+          -44
+        ],
+        "approach_deg": [
+          -93.5,
+          9.9,
+          41.2,
+          52.0,
+          12.0,
+          -42.7
+        ],
+        "tip_xyz_m": [
+          0.006,
+          -0.334,
+          0.112
+        ],
+        "color": "#2563eb"
+      },
+      "BB": {
+        "name": "BB",
+        "label_cn": "轴承B料盘",
+        "contact_deg": [
+          -88,
+          36,
+          34,
+          -118,
+          -41,
+          11
+        ],
+        "approach_deg": [
+          -86.0,
+          20.9,
+          30.7,
+          -118.7,
+          -47.3,
+          15.9
+        ],
+        "tip_xyz_m": [
+          0.102,
+          -0.319,
+          0.121
+        ],
+        "color": "#7c3aed"
+      },
+      "GEAR": {
+        "name": "GEAR",
+        "label_cn": "齿轮料盘",
+        "contact_deg": [
+          -50,
+          27,
+          44,
+          -43,
+          -3,
+          -283
+        ],
+        "approach_deg": [
+          -48.5,
+          10.5,
+          43.2,
+          -42.1,
+          -4.9,
+          -281.9
+        ],
+        "tip_xyz_m": [
+          0.225,
+          -0.26,
+          0.122
+        ],
+        "color": "#d97706"
+      },
+      "PRESS": {
+        "name": "PRESS",
+        "label_cn": "压装机",
+        "contact_deg": [
+          -15,
+          25,
+          47,
+          -114,
+          7,
+          -327
+        ],
+        "approach_deg": [
+          -13.6,
+          8.9,
+          46.0,
+          -112.1,
+          11.0,
+          -328.9
+        ],
+        "tip_xyz_m": [
+          0.314,
+          -0.102,
+          0.123
+        ],
+        "color": "#dc2626"
+      },
+      "FIXTURE": {
+        "name": "FIXTURE",
+        "label_cn": "装配缓冲台",
+        "contact_deg": [
+          23,
+          43,
+          20,
+          -28,
+          50,
+          75
+        ],
+        "approach_deg": [
+          23.8,
+          29.3,
+          13.7,
+          -29.2,
+          61.1,
+          71.6
+        ],
+        "tip_xyz_m": [
+          0.33,
+          0.079,
+          0.112
+        ],
+        "color": "#0f766e"
+      },
+      "BA": {
+        "name": "BA",
+        "label_cn": "轴承A料盘",
+        "contact_deg": [
+          52,
+          25,
+          52,
+          -14,
+          -20,
+          191
+        ],
+        "approach_deg": [
+          52.5,
+          5.6,
+          48.9,
+          -15.7,
+          -5.8,
+          189.0
+        ],
+        "tip_xyz_m": [
+          0.196,
+          0.271,
+          0.124
+        ],
+        "color": "#9333ea"
+      },
+      "RAW": {
+        "name": "RAW",
+        "label_cn": "毛坯轴料盘",
+        "contact_deg": [
+          84,
+          26,
+          49,
+          -14,
+          -13,
+          -25
+        ],
+        "approach_deg": [
+          84.6,
+          3.8,
+          50.6,
+          -11.2,
+          -5.3,
+          -27.1
+        ],
+        "tip_xyz_m": [
+          0.027,
+          0.336,
+          0.12
+        ],
+        "color": "#16a34a"
+      }
+    },
+    "params": {
+      "units": 6,
+      "seed": 2026,
+      "tool_length_m": 0.085,
+      "tool_mass_kg": 0.55,
+      "max_payload_kg": 3.0,
+      "press_cycle_a_s": 6.2,
+      "press_cycle_b_s": 7.0,
+      "fixture_capacity": 2,
+      "service_contact_s": 0.18,
+      "travel_weight": 0.04,
+      "flow_weight": 0.0,
+      "quality_loss": 0.0,
+      "planned_break_s": 0.0
+    }
+  },
+  "replication": {
+    "seeds": [
+      2026,
+      2027,
+      2028,
+      2029,
+      2030,
+      2031,
+      2032,
+      2033,
+      2034,
+      2035
+    ],
+    "ga_config": {
+      "population": 80,
+      "generations": 140,
+      "elite": 4,
+      "tournament": 3,
+      "crossover_rate": 0.9,
+      "mutation_rate": 0.3,
+      "stagnation": 0,
+      "seed": 2026
+    },
+    "random_samples": 600,
+    "evaluator_calls": 114010,
+    "unique_chromosomes": 89833,
+    "runtime_s": 55.84260920001543
+  },
+  "baseline_sequential": {
+    "chromosome": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "metrics": {
+      "makespan_s": 286.194307,
+      "throughput_units_per_h": 75.47319940225087,
+      "avg_cycle_time_s": 47.69905116666666,
+      "robot_busy_s": 206.99430699999996,
+      "robot_idle_s": 79.20000000000002,
+      "robot_utilization": 0.7232649355250801,
+      "press_processing_s": 79.19999999999999,
+      "press_utilization": 0.2767350644749198,
+      "press_blocking_s": 7.872122509411383e-07,
+      "average_buffer_wip": 0.11291643897025534,
+      "travel_time_s": 99.69821115443386,
+      "manipulation_time_s": 107.29609550482816,
+      "tip_path_m": 50.22932199729802,
+      "joint_equiv_s": 456.1986411920361,
+      "average_flow_time_s": 47.69905116666666,
+      "throughput_gain_vs_sequential_pct": 0.0,
+      "makespan_reduction_pct": 0.0,
+      "avg_cycle_time_reduction_pct": 0.0,
+      "robot_utilization_gain_pp": 0.0
+    }
+  },
+  "round_robin_priority": {
+    "chromosome": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "metrics": {
+      "makespan_s": 282.912265,
+      "throughput_units_per_h": 76.34875780305954,
+      "avg_cycle_time_s": 47.15204416666666,
+      "robot_busy_s": 208.371116,
+      "robot_idle_s": 74.54114899999999,
+      "robot_utilization": 0.7365220309554271,
+      "press_processing_s": 79.19999999999999,
+      "press_utilization": 0.27994544527788495,
+      "press_blocking_s": 8.856528381784301e-07,
+      "average_buffer_wip": 0.9430281150942676,
+      "travel_time_s": 101.0750206821358,
+      "manipulation_time_s": 107.29609550482817,
+      "tip_path_m": 50.27946182376196,
+      "joint_equiv_s": 463.7918696000013,
+      "average_flow_time_s": 87.12940833333333,
+      "throughput_gain_vs_sequential_pct": 1.1600918044327126,
+      "makespan_reduction_pct": 1.146788010706303,
+      "avg_cycle_time_reduction_pct": 1.1467880107063082,
+      "robot_utilization_gain_pp": 1.3257095430347032
+    }
+  },
+  "random_priority": {
+    "samples": 600,
+    "best_score": 278.23824284115136,
+    "mean_makespan_s": 281.38363483666666,
+    "std_makespan_s": 2.029454629110679,
+    "best_makespan_s": 274.172139,
+    "best_metrics": {
+      "makespan_s": 274.172139,
+      "throughput_units_per_h": 78.78262203731795,
+      "avg_cycle_time_s": 45.6953565,
+      "robot_busy_s": 208.94868999999997,
+      "robot_idle_s": 65.22344900000004,
+      "robot_utilization": 0.762107669882533,
+      "press_processing_s": 79.19999999999999,
+      "press_utilization": 0.28886961413683243,
+      "press_blocking_s": 2.0597403178612694e-06,
+      "average_buffer_wip": 0.8822780968273366,
+      "travel_time_s": 101.652596028783,
+      "manipulation_time_s": 107.29609550482817,
+      "tip_path_m": 50.415856421406644,
+      "joint_equiv_s": 467.7475356092763,
+      "average_flow_time_s": 84.216033,
+      "throughput_gain_vs_sequential_pct": 4.384897766727485,
+      "makespan_reduction_pct": 4.200701308848874,
+      "avg_cycle_time_reduction_pct": 4.200701308848874,
+      "robot_utilization_gain_pp": 3.884273435745289
+    },
+    "best_chromosome": [
+      5,
+      4,
+      1,
+      0,
+      3,
+      4,
+      1,
+      4,
+      5,
+      1,
+      1,
+      2,
+      1,
+      3,
+      3,
+      0,
+      3,
+      5,
+      5,
+      5,
+      3,
+      0,
+      5,
+      1,
+      4,
+      4,
+      2,
+      0,
+      0,
+      2,
+      1,
+      3,
+      0,
+      2,
+      5,
+      4,
+      2,
+      4,
+      2,
+      2,
+      3,
+      0
+    ]
+  },
+  "ga_per_seed": [
+    {
+      "seed": 2026,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 5.072563300025649
+    },
+    {
+      "seed": 2027,
+      "best_score": 271.8617491848522,
+      "makespan_s": 267.682522,
+      "throughput_units_per_h": 80.69260495087535,
+      "travel_time_s": 104.48067962130466,
+      "robot_utilization": 0.791149050067602,
+      "eval_calls": 11281,
+      "runtime_s": 4.768790900008753
+    },
+    {
+      "seed": 2028,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 5.160892799991416
+    },
+    {
+      "seed": 2029,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 5.890703000011854
+    },
+    {
+      "seed": 2030,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 4.594640600000275
+    },
+    {
+      "seed": 2031,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 5.168808499991428
+    },
+    {
+      "seed": 2032,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 4.584574000007706
+    },
+    {
+      "seed": 2033,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 9.336248799983878
+    },
+    {
+      "seed": 2034,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 7.005380400019931
+    },
+    {
+      "seed": 2035,
+      "best_score": 268.08836977424386,
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "travel_time_s": 105.33209435609686,
+      "robot_utilization": 0.8057910666109647,
+      "eval_calls": 11281,
+      "runtime_s": 3.8192682999942917
+    }
+  ],
+  "ga_robustness": {
+    "makespan_mean_s": 264.2558296,
+    "makespan_std_s": 1.1422307999999988,
+    "throughput_mean_units_per_h": 81.74048233980538,
+    "throughput_std_units_per_h": 0.3492924629766762,
+    "travel_mean_s": 105.24695288261765,
+    "best_seed": 2026
+  },
+  "ga_best": {
+    "seed": 2026,
+    "score": 268.08836977424386,
+    "chromosome": [
+      0,
+      2,
+      1,
+      2,
+      0,
+      2,
+      0,
+      5,
+      0,
+      0,
+      0,
+      3,
+      4,
+      5,
+      2,
+      5,
+      2,
+      4,
+      1,
+      1,
+      2,
+      0,
+      4,
+      1,
+      2,
+      1,
+      1,
+      5,
+      3,
+      5,
+      5,
+      3,
+      1,
+      3,
+      3,
+      3,
+      5,
+      4,
+      4,
+      4,
+      4,
+      3
+    ],
+    "metrics": {
+      "makespan_s": 263.875086,
+      "throughput_units_per_h": 81.8569131607976,
+      "avg_cycle_time_s": 43.979181000000004,
+      "robot_busy_s": 212.62818700000003,
+      "robot_idle_s": 51.246898999999985,
+      "robot_utilization": 0.8057910666109647,
+      "press_processing_s": 79.19999999999999,
+      "press_utilization": 0.30014201492292447,
+      "press_blocking_s": 2.038401198944939e-06,
+      "average_buffer_wip": 0.8368618968446304,
+      "travel_time_s": 105.33209435609686,
+      "manipulation_time_s": 107.29609550482817,
+      "tip_path_m": 50.35673488072608,
+      "joint_equiv_s": 477.87568900892774,
+      "average_flow_time_s": 80.78368183333333,
+      "throughput_gain_vs_sequential_pct": 8.45825247784096,
+      "makespan_reduction_pct": 7.798625078869921,
+      "avg_cycle_time_reduction_pct": 7.7986250788699145,
+      "robot_utilization_gain_pp": 8.252613108588458
+    }
+  },
+  "metric_notes": {
+    "makespan_s": "End of the last finished-shaft placement, starting from t=0.",
+    "throughput_units_per_h": "Units * 3600 / makespan; batch-average rate, not a shift forecast.",
+    "robot_utilization": "Sum of robot operation durations / makespan.",
+    "press_utilization": "Sum of automatic press cycle durations / makespan.",
+    "press_blocking_s": "Time a finished press cycle waits for the robot to unload it.",
+    "tip_path_m": "Sampled tool-tip path length for transfers and pick/place descents.",
+    "joint_equiv_s": "Relative sum of axis-wise rest-to-rest move times; not energy in kWh.",
+    "average_flow_time_s": "Mean of (last operation end - first operation start) over units."
+  }
+}

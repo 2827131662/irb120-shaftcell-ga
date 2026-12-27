@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.idea/
+.pytest_cache/
+.venv/
+out_smoke/
+out_probe/
+out_probe_fw_*/
+_work/
+.tooling/
+*.log
+docs/preview*/
+docs/slide_preview*/
+docs/report_pass*.docx
+docs/word_test.pdf
+docs/toc_pages_verify.json
+docs/slide_assets/

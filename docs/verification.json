@@ -1,0 +1,26 @@
+{
+  "report": {
+    "docx_pages_reported_by_word": 51,
+    "pdf_pages": 51,
+    "cjk_chars_body_only_excluding_headings_refs_tables_code": 20862,
+    "cjk_chars_all_docx_text_including_tables_refs": 25055,
+    "references": 34,
+    "all_references_cited_in_text": true,
+    "figures": 8,
+    "tables": 12,
+    "toc_entries": 59,
+    "placeholder_toc_entries": 0
+  },
+  "slides": {
+    "slides": 20,
+    "slides_with_notes": 20,
+    "pdf_pages": 20
+  },
+  "code": {
+    "main_package_lines": 1222,
+    "algorithm_core_lines": 877,
+    "tests": 12,
+    "test_status": "12/12 OK",
+    "third_party": "lccasagrande/TSP-GA, MIT, snapshot cd72ff44dd95f550384662d60364bdbb462d0262"
+  }
+}

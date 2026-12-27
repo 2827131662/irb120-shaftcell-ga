@@ -1,0 +1,359 @@
+{
+  "instrument": "ABB IRB 120-3/0.6, single robot, conceptual workstation",
+  "dh_rows": [
+    [
+      0.29,
+      0.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    [
+      0.0,
+      0.27,
+      0.0,
+      -1.5707963267948966
+    ],
+    [
+      0.0,
+      0.07,
+      -1.5707963267948966,
+      0.0
+    ],
+    [
+      0.302,
+      0.0,
+      1.5707963267948966,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.5707963267948966,
+      0.0
+    ],
+    [
+      0.072,
+      0.0,
+      0.0,
+      0.0
+    ]
+  ],
+  "joint_limits_deg": [
+    [
+      -165.0,
+      165.0
+    ],
+    [
+      -110.0,
+      110.0
+    ],
+    [
+      -110.0,
+      70.0
+    ],
+    [
+      -160.0,
+      160.0
+    ],
+    [
+      -120.0,
+      120.0
+    ],
+    [
+      -400.0,
+      400.0
+    ]
+  ],
+  "joint_velocity_deg_s": [
+    250.0,
+    250.0,
+    250.0,
+    320.0,
+    320.0,
+    420.0
+  ],
+  "acceleration_ratio_1_per_s": 1.6,
+  "operations": [
+    {
+      "code": "S2P",
+      "name": "Raw shaft to press",
+      "source": "RAW",
+      "target": "PRESS",
+      "pick_dwell_s": 0.24,
+      "place_dwell_s": 0.34
+    },
+    {
+      "code": "A2P",
+      "name": "Bearing A to press",
+      "source": "BA",
+      "target": "PRESS",
+      "pick_dwell_s": 0.2,
+      "place_dwell_s": 0.34
+    },
+    {
+      "code": "P2F",
+      "name": "Pressed shaft to buffer",
+      "source": "PRESS",
+      "target": "FIXTURE",
+      "pick_dwell_s": 0.26,
+      "place_dwell_s": 0.34
+    },
+    {
+      "code": "G2F",
+      "name": "Gear to buffered shaft",
+      "source": "GEAR",
+      "target": "FIXTURE",
+      "pick_dwell_s": 0.22,
+      "place_dwell_s": 0.32
+    },
+    {
+      "code": "F2P",
+      "name": "Geared shaft to press",
+      "source": "FIXTURE",
+      "target": "PRESS",
+      "pick_dwell_s": 0.28,
+      "place_dwell_s": 0.34
+    },
+    {
+      "code": "B2P",
+      "name": "Bearing B to press",
+      "source": "BB",
+      "target": "PRESS",
+      "pick_dwell_s": 0.2,
+      "place_dwell_s": 0.34
+    },
+    {
+      "code": "P2O",
+      "name": "Finished shaft to output",
+      "source": "PRESS",
+      "target": "OUT",
+      "pick_dwell_s": 0.26,
+      "place_dwell_s": 0.36
+    }
+  ],
+  "stations": {
+    "HOME": {
+      "name": "HOME",
+      "label_cn": "原点",
+      "contact_deg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "approach_deg": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tip_xyz_m": [
+        0.459,
+        0.0,
+        0.63
+      ],
+      "color": "#64748b"
+    },
+    "OUT": {
+      "name": "OUT",
+      "label_cn": "成品托盘",
+      "contact_deg": [
+        -92,
+        29,
+        42,
+        53,
+        8,
+        -44
+      ],
+      "approach_deg": [
+        -93.5,
+        9.9,
+        41.2,
+        52.0,
+        12.0,
+        -42.7
+      ],
+      "tip_xyz_m": [
+        0.006,
+        -0.334,
+        0.112
+      ],
+      "color": "#2563eb"
+    },
+    "BB": {
+      "name": "BB",
+      "label_cn": "轴承B料盘",
+      "contact_deg": [
+        -88,
+        36,
+        34,
+        -118,
+        -41,
+        11
+      ],
+      "approach_deg": [
+        -86.0,
+        20.9,
+        30.7,
+        -118.7,
+        -47.3,
+        15.9
+      ],
+      "tip_xyz_m": [
+        0.102,
+        -0.319,
+        0.121
+      ],
+      "color": "#7c3aed"
+    },
+    "GEAR": {
+      "name": "GEAR",
+      "label_cn": "齿轮料盘",
+      "contact_deg": [
+        -50,
+        27,
+        44,
+        -43,
+        -3,
+        -283
+      ],
+      "approach_deg": [
+        -48.5,
+        10.5,
+        43.2,
+        -42.1,
+        -4.9,
+        -281.9
+      ],
+      "tip_xyz_m": [
+        0.225,
+        -0.26,
+        0.122
+      ],
+      "color": "#d97706"
+    },
+    "PRESS": {
+      "name": "PRESS",
+      "label_cn": "压装机",
+      "contact_deg": [
+        -15,
+        25,
+        47,
+        -114,
+        7,
+        -327
+      ],
+      "approach_deg": [
+        -13.6,
+        8.9,
+        46.0,
+        -112.1,
+        11.0,
+        -328.9
+      ],
+      "tip_xyz_m": [
+        0.314,
+        -0.102,
+        0.123
+      ],
+      "color": "#dc2626"
+    },
+    "FIXTURE": {
+      "name": "FIXTURE",
+      "label_cn": "装配缓冲台",
+      "contact_deg": [
+        23,
+        43,
+        20,
+        -28,
+        50,
+        75
+      ],
+      "approach_deg": [
+        23.8,
+        29.3,
+        13.7,
+        -29.2,
+        61.1,
+        71.6
+      ],
+      "tip_xyz_m": [
+        0.33,
+        0.079,
+        0.112
+      ],
+      "color": "#0f766e"
+    },
+    "BA": {
+      "name": "BA",
+      "label_cn": "轴承A料盘",
+      "contact_deg": [
+        52,
+        25,
+        52,
+        -14,
+        -20,
+        191
+      ],
+      "approach_deg": [
+        52.5,
+        5.6,
+        48.9,
+        -15.7,
+        -5.8,
+        189.0
+      ],
+      "tip_xyz_m": [
+        0.196,
+        0.271,
+        0.124
+      ],
+      "color": "#9333ea"
+    },
+    "RAW": {
+      "name": "RAW",
+      "label_cn": "毛坯轴料盘",
+      "contact_deg": [
+        84,
+        26,
+        49,
+        -14,
+        -13,
+        -25
+      ],
+      "approach_deg": [
+        84.6,
+        3.8,
+        50.6,
+        -11.2,
+        -5.3,
+        -27.1
+      ],
+      "tip_xyz_m": [
+        0.027,
+        0.336,
+        0.12
+      ],
+      "color": "#16a34a"
+    }
+  },
+  "params": {
+    "units": 6,
+    "seed": 2026,
+    "tool_length_m": 0.085,
+    "tool_mass_kg": 0.55,
+    "max_payload_kg": 3.0,
+    "press_cycle_a_s": 6.2,
+    "press_cycle_b_s": 7.0,
+    "fixture_capacity": 2,
+    "service_contact_s": 0.18,
+    "travel_weight": 0.04,
+    "flow_weight": 0.0,
+    "quality_loss": 0.0,
+    "planned_break_s": 0.0
+  }
+}
